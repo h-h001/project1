@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>我的音乐</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="qinglv-theme.css"></head>
+<body>
+  <div class="title-drag-region" aria-hidden="true"></div>
+  <aside>
+    <div class="brand"><span class="brand-mark">♫</span><span>我的音乐</span></div>
+    <button class="nav active" data-view="library">⌂ <span>音乐库</span></button>
+    <button class="nav" data-view="favorites">♥ <span>我喜欢的音乐</span></button>
+    <div class="sidebar-label playlist-label"><span>我的歌单</span><button id="createPlaylist" title="新建歌单">＋</button></div>
+    <div id="playlistNav" class="playlist-nav"></div>
+    <button class="nav" data-view="recent">◷ <span>最近播放</span></button>
+    <button id="addFolder" class="add-folder">＋ 添加音乐文件夹</button>
+    <div id="folderName" class="folder-name">尚未选择文件夹</div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">PRIVATE COLLECTION</p><h1 id="viewTitle">音乐库</h1></div><label class="search">⌕ <input id="search" placeholder="搜索歌曲、歌手或专辑"></label></header>
+    <section id="welcome" class="welcome"><div class="disc">♫</div><h2>这里将成为你的音乐角落</h2><p>选择一个存放音乐的文件夹，播放器会自动整理其中的歌曲。</p><button id="welcomeAdd">选择音乐文件夹</button></section>
+    <section id="content" hidden><div class="library-head"><span id="count">0 首歌曲</span><button id="playAll">▶ 播放全部</button></div><div class="table-head"><span>#</span><span>歌曲</span><span>专辑</span><span>时长</span><span></span></div><div id="trackList"></div></section>
+  </main>
+  <footer>
+    <div class="now-playing"><div class="cover" id="cover">♫</div><div><strong id="nowTitle">还没有播放歌曲</strong><small id="nowArtist">从音乐库选择一首歌开始</small></div><button id="like" title="收藏">♡</button></div>
+    <div class="controls"><div><button id="prev" title="上一首">|◀</button><button id="toggle" class="play" title="播放">▶</button><button id="next" title="下一首">▶|</button><button id="playMode" class="play-mode" title="顺序播放">↻</button></div><div class="timeline"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+    <div class="volume">♬ <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div>
+  </footer>
+  <div id="dialogRoot"></div>
+  <audio id="audio"></audio><script src="renderer.js"></script>
+</body></html>
