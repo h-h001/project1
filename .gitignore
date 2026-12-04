@@ -3,3 +3,4 @@ dist*/
 .npm-cache/
 resources/*.mp3
 *.log
+test-bili-output/

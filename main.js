@@ -2,6 +2,7 @@ const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
+const { importCaches } = require('./bili-import');
 
 // Keep the player stable on PCs where Chromium's GPU sandbox is unavailable.
 app.disableHardwareAcceleration();
@@ -43,7 +44,14 @@ function scanFolder(folder) {
 app.whenReady().then(() => {
   ipcMain.handle('choose-folder', async () => {
     const result = await dialog.showOpenDialog({ properties: ['openDirectory'] });
-    return result.canceled ? null : { folder: result.filePaths[0], tracks: scanFolder(result.filePaths[0]) };
+    if (result.canceled) return null;
+    const folder = result.filePaths[0];
+    const imported = importCaches(folder, path.join(app.getPath('userData'), 'bilibili-audio'));
+    return { folder, tracks: [...scanFolder(folder), ...imported.tracks], errors: imported.errors, biliCount: imported.tracks.length };
+  });
+  ipcMain.handle('import-bili', async () => {
+    const result = await dialog.showOpenDialog({ title: '选择 B站缓存文件夹', properties: ['openDirectory'] });
+    return result.canceled ? null : importCaches(result.filePaths[0], path.join(app.getPath('userData'), 'bilibili-audio'));
   });
   // Let Node build the URL so Chinese names, spaces, and # in file names work.
   ipcMain.handle('audio-url', (_event, filePath) => pathToFileURL(filePath).href);

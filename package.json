@@ -14,7 +14,7 @@
   "build": {
     "appId": "com.personal.musicplayer",
     "productName": "我的音乐",
-    "files": ["**/*", "!node_modules/.cache/**", "!dist*/**", "!.npm-cache/**"],
+    "files": ["main.js", "preload.js", "renderer.js", "bili-import.js", "index.html", "style.css", "qinglv-theme.css", "assets/**"],
     "win": { "target": "portable" }
   }
 }
